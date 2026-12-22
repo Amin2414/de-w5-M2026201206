@@ -2,7 +2,7 @@
 
 ## Hansı alət
 
-- **Model:** DeepSeek V4.1 Flash (OpenCode agent mühiti)
+- **Model:** DeepSeek V4.1 Flash
 - **Rol:** kodun yazılması, ölçmə metodunun qurulması, xətaların aradan qaldırılması və hesabatın strukturlaşdırılması.
 - **Prinsip:** bütün rəqəmlər bu maşında real icra ilə alınıb; heç bir ölçmə nəticəsi uydurulmayıb, AI-ın təklif etdiyi hər ölçmə skriptin çıxışı ilə yoxlanılıb.
 
