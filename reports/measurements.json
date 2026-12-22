@@ -1,0 +1,867 @@
+{
+  "meta": {
+    "student_id": "M2026201206",
+    "app_name": "w5_M2026201206",
+    "started_at": "2026-12-22T10:33:47",
+    "hardware": {
+      "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+      "physical_cores": 10,
+      "logical_cpus": 12,
+      "ram_gb": 7.6,
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.10"
+    },
+    "session_build_s": 4.778,
+    "finished_at": "2026-12-22T10:37:01",
+    "total_time_s": 194.0
+  },
+  "step1": {
+    "trips_files": [
+      "month=01.parquet",
+      "month=02.parquet",
+      "month=03.parquet"
+    ],
+    "rows": 5079458,
+    "count_time_s": 1.071,
+    "rdd_partitions": 12,
+    "schema_ddl": "struct<trip_id:bigint,pickup_ts:timestamp_ntz,pickup_zone:bigint,distance_km:double,fare:double,payment:string>",
+    "columns": [
+      "trip_id",
+      "pickup_ts",
+      "pickup_zone",
+      "distance_km",
+      "fare",
+      "payment"
+    ],
+    "per_month": {
+      "2026-01": 1998435,
+      "2026-02": 1561915,
+      "2026-03": 1519108
+    },
+    "distinct_days": 84,
+    "zones_rows": 126,
+    "zones_schema": "struct<zone_id:int,district:string>",
+    "spark_version": "3.5.5",
+    "app_name": "w5_M2026201206",
+    "master": "local[*]",
+    "default_parallelism": 12,
+    "shuffle_partitions": "200",
+    "aqe": "true",
+    "driver_memory": "--driver-memory 3g pyspark-shell"
+  },
+  "step2": {
+    "payment_raw": {
+      "cash": 1269176,
+      "app": 1270707,
+      "card": 1269744,
+      "CARD ": 1269831
+    },
+    "invalid": {
+      "total": 5079458,
+      "fare_negative": 10189,
+      "distance_nonpositive": 16,
+      "invalid_either": 10205,
+      "null_keys": 0
+    },
+    "rules": {
+      "invalid_trip": "fare <= 0 veya distance_km <= 0 -> at (drop); null achar at",
+      "payment_norm": "lower(trim(payment)) -> 'CARD ' ile 'card' birlesir",
+      "udf": "yoxdur — yalniz pyspark.sql.functions (F.when/F.lower/F.trim/F.to_date)"
+    },
+    "clean_rows": 5069253,
+    "dropped_rows": 10205,
+    "dropped_pct": 0.2009,
+    "payment_norm": {
+      "cash": 1266636,
+      "app": 1268132,
+      "card": 2534485
+    },
+    "unknown_payment_after_norm": [],
+    "clean_count_time_s": 6.621,
+    "cached": "MEMORY_AND_DISK"
+  },
+  "step3": {
+    "rows": 1008,
+    "broadcast_df": {
+      "runs_s": [
+        1.298,
+        0.917,
+        0.981
+      ],
+      "median_s": 0.981,
+      "min_s": 0.917,
+      "max_s": 1.298,
+      "warmup": true,
+      "stages": [],
+      "executed_plan_file": "reports/explain/step3_broadcast_executed.txt",
+      "executed_join_type": "BroadcastHashJoin",
+      "explain_file": "reports/explain/step3_broadcast.txt",
+      "join_type": "BroadcastHashJoin"
+    },
+    "spark_sql": {
+      "runs_s": [
+        0.79,
+        0.802,
+        0.797
+      ],
+      "median_s": 0.797,
+      "min_s": 0.79,
+      "max_s": 0.802,
+      "warmup": true,
+      "stages": [],
+      "executed_plan_file": "reports/explain/step3_sql_executed.txt",
+      "executed_join_type": "BroadcastHashJoin",
+      "explain_file": "reports/explain/step3_sql.txt",
+      "join_type": "BroadcastHashJoin",
+      "sql_file": "reports/explain/step3_query.sql"
+    },
+    "non_broadcast": {
+      "runs_s": [
+        2.17,
+        2.198,
+        2.118
+      ],
+      "median_s": 2.17,
+      "min_s": 2.118,
+      "max_s": 2.198,
+      "warmup": true,
+      "stages": [],
+      "executed_plan_file": "reports/explain/step3_nobroadcast_executed.txt",
+      "executed_join_type": "SortMergeJoin",
+      "explain_file": "reports/explain/step3_nobroadcast.txt",
+      "join_type": "SortMergeJoin",
+      "auto_broadcast_threshold": "-1"
+    },
+    "df_equals_sql": true,
+    "df_equals_non_broadcast": true,
+    "top5_by_revenue": [
+      {
+        "district": "rayon_1",
+        "trip_day": "2026-01-04",
+        "trips": 32659,
+        "revenue": 213204.37
+      },
+      {
+        "district": "rayon_1",
+        "trip_day": "2026-01-06",
+        "trips": 32729,
+        "revenue": 212948.5
+      },
+      {
+        "district": "rayon_1",
+        "trip_day": "2026-01-12",
+        "trips": 32503,
+        "revenue": 212799.68
+      },
+      {
+        "district": "rayon_1",
+        "trip_day": "2026-01-13",
+        "trips": 32792,
+        "revenue": 212618.12
+      },
+      {
+        "district": "rayon_1",
+        "trip_day": "2026-01-03",
+        "trips": 32677,
+        "revenue": 212586.86
+      }
+    ]
+  },
+  "step4_groupby": {
+    "runs_s": [
+      0.457,
+      0.381,
+      0.597
+    ],
+    "median_s": 0.457,
+    "min_s": 0.381,
+    "max_s": 0.597,
+    "warmup": true,
+    "stages": [
+      {
+        "stage_id": 113,
+        "attempt": 0,
+        "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+        "num_tasks": 12,
+        "tasks": 12,
+        "min_ms": 42,
+        "p25_ms": 87,
+        "median_ms": 404,
+        "p75_ms": 487,
+        "p90_ms": 497,
+        "max_ms": 497,
+        "avg_ms": 271.6,
+        "durations_ms": [
+          42,
+          74,
+          74,
+          87,
+          98,
+          101,
+          404,
+          428,
+          470,
+          487,
+          497,
+          497
+        ]
+      },
+      {
+        "stage_id": 115,
+        "attempt": 0,
+        "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+        "num_tasks": 1,
+        "tasks": 1,
+        "min_ms": 16,
+        "p25_ms": 16,
+        "median_ms": 16,
+        "p75_ms": 16,
+        "p90_ms": 16,
+        "max_ms": 16,
+        "avg_ms": 16.0,
+        "durations_ms": [
+          16
+        ]
+      }
+    ],
+    "zones": 126,
+    "total_trips": 5069253,
+    "hot_zone": 24,
+    "hot_trips": 2103680,
+    "hot_revenue": 13672762.02,
+    "hot_share_pct": 41.5,
+    "second_zone": 31,
+    "second_trips": 24034,
+    "hot_over_second": 87.5,
+    "top5": [
+      {
+        "zone": 24,
+        "trips": 2103680,
+        "share_pct": 41.5
+      },
+      {
+        "zone": 31,
+        "trips": 24034,
+        "share_pct": 0.47
+      },
+      {
+        "zone": 12,
+        "trips": 24029,
+        "share_pct": 0.47
+      },
+      {
+        "zone": 25,
+        "trips": 24022,
+        "share_pct": 0.47
+      },
+      {
+        "zone": 41,
+        "trips": 24021,
+        "share_pct": 0.47
+      }
+    ],
+    "heaviest_stage": {
+      "stage_id": 113,
+      "attempt": 0,
+      "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+      "num_tasks": 12,
+      "tasks": 12,
+      "min_ms": 42,
+      "p25_ms": 87,
+      "median_ms": 404,
+      "p75_ms": 487,
+      "p90_ms": 497,
+      "max_ms": 497,
+      "avg_ms": 271.6
+    }
+  },
+  "step4_skew": {
+    "salt_n": 16,
+    "salt_expr": "pmod(xxhash64(trip_id), 16)",
+    "config": "AQE=false, shuffle.partitions=200",
+    "plain": {
+      "runs_s": [
+        1.694,
+        2.159,
+        1.753
+      ],
+      "median_s": 1.753,
+      "min_s": 1.694,
+      "max_s": 2.159,
+      "warmup": true
+    },
+    "plain_stages": [
+      {
+        "stage_id": 122,
+        "attempt": 0,
+        "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+        "num_tasks": 12,
+        "tasks": 12,
+        "min_ms": 4,
+        "p25_ms": 26,
+        "median_ms": 540,
+        "p75_ms": 792,
+        "p90_ms": 806,
+        "max_ms": 822,
+        "avg_ms": 371.6
+      },
+      {
+        "stage_id": 123,
+        "attempt": 0,
+        "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+        "num_tasks": 200,
+        "tasks": 200,
+        "min_ms": 11,
+        "p25_ms": 28,
+        "median_ms": 36,
+        "p75_ms": 53,
+        "p90_ms": 69,
+        "max_ms": 513,
+        "avg_ms": 43.9
+      }
+    ],
+    "plain_skew_stage": {
+      "stage_id": 123,
+      "attempt": 0,
+      "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+      "num_tasks": 200,
+      "tasks": 200,
+      "min_ms": 11,
+      "p25_ms": 28,
+      "median_ms": 36,
+      "p75_ms": 53,
+      "p90_ms": 69,
+      "max_ms": 513,
+      "avg_ms": 43.9
+    },
+    "salted": {
+      "runs_s": [
+        5.445,
+        5.303,
+        4.686
+      ],
+      "median_s": 5.303,
+      "min_s": 4.686,
+      "max_s": 5.445,
+      "warmup": true
+    },
+    "salted_stages": [
+      {
+        "stage_id": 133,
+        "attempt": 0,
+        "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+        "num_tasks": 12,
+        "tasks": 12,
+        "min_ms": 33,
+        "p25_ms": 48,
+        "median_ms": 668,
+        "p75_ms": 811,
+        "p90_ms": 831,
+        "max_ms": 831,
+        "avg_ms": 410.2
+      },
+      {
+        "stage_id": 134,
+        "attempt": 0,
+        "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+        "num_tasks": 200,
+        "tasks": 200,
+        "min_ms": 80,
+        "p25_ms": 152,
+        "median_ms": 175,
+        "p75_ms": 211,
+        "p90_ms": 254,
+        "max_ms": 366,
+        "avg_ms": 185.7
+      },
+      {
+        "stage_id": 135,
+        "attempt": 0,
+        "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+        "num_tasks": 200,
+        "tasks": 200,
+        "min_ms": 7,
+        "p25_ms": 27,
+        "median_ms": 32,
+        "p75_ms": 47,
+        "p90_ms": 58,
+        "max_ms": 96,
+        "avg_ms": 35.9
+      }
+    ],
+    "salted_skew_stage": {
+      "stage_id": 134,
+      "attempt": 0,
+      "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+      "num_tasks": 200,
+      "tasks": 200,
+      "min_ms": 80,
+      "p25_ms": 152,
+      "median_ms": 175,
+      "p75_ms": 211,
+      "p90_ms": 254,
+      "max_ms": 366,
+      "avg_ms": 185.7
+    },
+    "results_equal": true,
+    "zones_compared": 126,
+    "plain_over_salted_speedup": 0.33,
+    "max_task_reduction": 1.4,
+    "skew_tasks_file": "reports/skew_tasks.json",
+    "aqe_off_16": {
+      "plain": {
+        "runs_s": [
+          1.303,
+          1.661,
+          1.64
+        ],
+        "median_s": 1.64,
+        "min_s": 1.303,
+        "max_s": 1.661,
+        "warmup": true
+      },
+      "salted": {
+        "runs_s": [
+          0.657,
+          0.723,
+          0.776
+        ],
+        "median_s": 0.723,
+        "min_s": 0.657,
+        "max_s": 0.776,
+        "warmup": true
+      },
+      "plain_stages": [
+        {
+          "stage_id": 142,
+          "attempt": 0,
+          "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+          "num_tasks": 12,
+          "tasks": 12,
+          "min_ms": 31,
+          "p25_ms": 47,
+          "median_ms": 349,
+          "p75_ms": 682,
+          "p90_ms": 699,
+          "max_ms": 731,
+          "avg_ms": 308.2
+        },
+        {
+          "stage_id": 143,
+          "attempt": 0,
+          "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+          "num_tasks": 16,
+          "tasks": 16,
+          "min_ms": 74,
+          "p25_ms": 121,
+          "median_ms": 136,
+          "p75_ms": 174,
+          "p90_ms": 210,
+          "max_ms": 791,
+          "avg_ms": 179.2
+        }
+      ],
+      "salted_stages": [
+        {
+          "stage_id": 153,
+          "attempt": 0,
+          "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+          "num_tasks": 12,
+          "tasks": 12,
+          "min_ms": 22,
+          "p25_ms": 27,
+          "median_ms": 150,
+          "p75_ms": 274,
+          "p90_ms": 281,
+          "max_ms": 281,
+          "avg_ms": 130.4
+        },
+        {
+          "stage_id": 154,
+          "attempt": 0,
+          "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+          "num_tasks": 16,
+          "tasks": 16,
+          "min_ms": 84,
+          "p25_ms": 204,
+          "median_ms": 239,
+          "p75_ms": 286,
+          "p90_ms": 298,
+          "max_ms": 310,
+          "avg_ms": 217.8
+        },
+        {
+          "stage_id": 155,
+          "attempt": 0,
+          "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+          "num_tasks": 16,
+          "tasks": 16,
+          "min_ms": 27,
+          "p25_ms": 46,
+          "median_ms": 56,
+          "p75_ms": 60,
+          "p90_ms": 60,
+          "max_ms": 62,
+          "avg_ms": 49.2
+        }
+      ],
+      "plain_skew_stage": {
+        "stage_id": 143,
+        "attempt": 0,
+        "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+        "num_tasks": 16,
+        "tasks": 16,
+        "min_ms": 74,
+        "p25_ms": 121,
+        "median_ms": 136,
+        "p75_ms": 174,
+        "p90_ms": 210,
+        "max_ms": 791,
+        "avg_ms": 179.2
+      },
+      "salted_skew_stage": {
+        "stage_id": 154,
+        "attempt": 0,
+        "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+        "num_tasks": 16,
+        "tasks": 16,
+        "min_ms": 84,
+        "p25_ms": 204,
+        "median_ms": 239,
+        "p75_ms": 286,
+        "p90_ms": 298,
+        "max_ms": 310,
+        "avg_ms": 217.8
+      },
+      "plain_over_salted_speedup": 2.27,
+      "max_task_reduction": 2.55
+    },
+    "aqe_on_200": {
+      "plain": {
+        "runs_s": [
+          1.041,
+          0.957,
+          0.886
+        ],
+        "median_s": 0.957,
+        "min_s": 0.886,
+        "max_s": 1.041,
+        "warmup": true
+      },
+      "salted": {
+        "runs_s": [
+          0.68,
+          0.602,
+          0.653
+        ],
+        "median_s": 0.653,
+        "min_s": 0.602,
+        "max_s": 0.68,
+        "warmup": true
+      },
+      "plain_stages": [
+        {
+          "stage_id": 165,
+          "attempt": 0,
+          "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+          "num_tasks": 12,
+          "tasks": 12,
+          "min_ms": 18,
+          "p25_ms": 52,
+          "median_ms": 409,
+          "p75_ms": 538,
+          "p90_ms": 547,
+          "max_ms": 547,
+          "avg_ms": 271.2
+        },
+        {
+          "stage_id": 167,
+          "attempt": 0,
+          "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+          "num_tasks": 9,
+          "tasks": 9,
+          "min_ms": 52,
+          "p25_ms": 79,
+          "median_ms": 89,
+          "p75_ms": 89,
+          "p90_ms": 230,
+          "max_ms": 230,
+          "avg_ms": 98.3
+        }
+      ],
+      "salted_stages": [
+        {
+          "stage_id": 186,
+          "attempt": 0,
+          "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+          "num_tasks": 12,
+          "tasks": 12,
+          "min_ms": 13,
+          "p25_ms": 19,
+          "median_ms": 413,
+          "p75_ms": 468,
+          "p90_ms": 480,
+          "max_ms": 484,
+          "avg_ms": 237.5
+        },
+        {
+          "stage_id": 188,
+          "attempt": 0,
+          "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+          "num_tasks": 1,
+          "tasks": 1,
+          "min_ms": 59,
+          "p25_ms": 59,
+          "median_ms": 59,
+          "p75_ms": 59,
+          "p90_ms": 59,
+          "max_ms": 59,
+          "avg_ms": 59.0
+        },
+        {
+          "stage_id": 191,
+          "attempt": 0,
+          "name": "collect at C:\\Users\\Amin\\Desktop\\hefte5\\de-w5-M2026201206\\src\\w5_pipeline.py:264",
+          "num_tasks": 1,
+          "tasks": 1,
+          "min_ms": 7,
+          "p25_ms": 7,
+          "median_ms": 7,
+          "p75_ms": 7,
+          "p90_ms": 7,
+          "max_ms": 7,
+          "avg_ms": 7.0
+        }
+      ],
+      "plain_over_salted_speedup": 1.47
+    },
+    "partition_id_distribution": {
+      "partitions": 6,
+      "min_rows": 469575,
+      "max_rows": 1046490,
+      "rows_per_partition": [
+        1046482,
+        947929,
+        1046490,
+        512302,
+        1046475,
+        469575
+      ]
+    }
+  },
+  "step5_shuffle_partitions": {
+    "aqe_true_parts_200": {
+      "runs_s": [
+        0.839,
+        0.814,
+        0.968
+      ],
+      "median_s": 0.839,
+      "min_s": 0.814,
+      "max_s": 0.968,
+      "warmup": true,
+      "stages": []
+    },
+    "aqe_true_parts_8": {
+      "runs_s": [
+        0.494,
+        0.608,
+        0.411
+      ],
+      "median_s": 0.494,
+      "min_s": 0.411,
+      "max_s": 0.608,
+      "warmup": true,
+      "stages": []
+    },
+    "aqe_false_parts_200": {
+      "runs_s": [
+        0.864,
+        0.946,
+        0.943
+      ],
+      "median_s": 0.943,
+      "min_s": 0.864,
+      "max_s": 0.946,
+      "warmup": true,
+      "stages": []
+    },
+    "aqe_false_parts_8": {
+      "runs_s": [
+        0.312,
+        0.363,
+        0.362
+      ],
+      "median_s": 0.362,
+      "min_s": 0.312,
+      "max_s": 0.363,
+      "warmup": true,
+      "stages": []
+    }
+  },
+  "step5_cache": {
+    "aqe_true": {
+      "aqe": "true",
+      "rows": 5069253,
+      "no_cache": [
+        {
+          "agg1_s": 0.716,
+          "agg2_s": 0.88,
+          "total_s": 1.596
+        },
+        {
+          "agg1_s": 0.61,
+          "agg2_s": 0.633,
+          "total_s": 1.243
+        },
+        {
+          "agg1_s": 0.57,
+          "agg2_s": 0.632,
+          "total_s": 1.202
+        }
+      ],
+      "no_cache_median_total_s": 1.243,
+      "cache_build_s": 6.572,
+      "with_cache": [
+        {
+          "agg1_s": 0.478,
+          "agg2_s": 1.135,
+          "total_s": 1.613
+        },
+        {
+          "agg1_s": 0.547,
+          "agg2_s": 0.602,
+          "total_s": 1.149
+        },
+        {
+          "agg1_s": 0.455,
+          "agg2_s": 0.686,
+          "total_s": 1.141
+        }
+      ],
+      "with_cache_median_total_s": 1.149,
+      "with_cache_incl_build_s": 7.721,
+      "saved_per_round_s": 0.094,
+      "breakeven_rounds": 69.9,
+      "results_equal": true
+    },
+    "aqe_false": {
+      "aqe": "false",
+      "rows": 5069253,
+      "no_cache": [
+        {
+          "agg1_s": 1.629,
+          "agg2_s": 1.729,
+          "total_s": 3.358
+        },
+        {
+          "agg1_s": 1.475,
+          "agg2_s": 1.489,
+          "total_s": 2.964
+        },
+        {
+          "agg1_s": 1.153,
+          "agg2_s": 1.414,
+          "total_s": 2.567
+        }
+      ],
+      "no_cache_median_total_s": 2.964,
+      "cache_build_s": 8.17,
+      "with_cache": [
+        {
+          "agg1_s": 0.61,
+          "agg2_s": 0.854,
+          "total_s": 1.465
+        },
+        {
+          "agg1_s": 0.679,
+          "agg2_s": 1.064,
+          "total_s": 1.743
+        },
+        {
+          "agg1_s": 0.822,
+          "agg2_s": 0.983,
+          "total_s": 1.806
+        }
+      ],
+      "with_cache_median_total_s": 1.743,
+      "with_cache_incl_build_s": 9.913,
+      "saved_per_round_s": 1.221,
+      "breakeven_rounds": 6.7,
+      "results_equal": true
+    }
+  },
+  "step6_lake": {
+    "lake_dir": "data/lake/district_day",
+    "partition_key": "trip_day",
+    "write_time_s": 5.465,
+    "day_folders": 84,
+    "parquet_files": 84,
+    "total_files_incl_success": 170,
+    "files_per_day_min": 1,
+    "files_per_day_max": 1,
+    "first_days": [
+      "trip_day=2026-01-01",
+      "trip_day=2026-01-02",
+      "trip_day=2026-01-03"
+    ],
+    "last_days": [
+      "trip_day=2026-03-27",
+      "trip_day=2026-03-28"
+    ],
+    "lake_rows": 1008,
+    "lake_partitions_default_read": 12,
+    "filter_day": "2026-02-14",
+    "filter_day_rows": 12,
+    "filter_day_files": [
+      "part-00000-1a0072d5-d8b9-4c1f-8e6e-343c1ab4751e.c000.snappy.parquet"
+    ],
+    "filter_day_partitions": 1,
+    "partition_pruning_ok": true,
+    "explain_file": "reports/explain/step6_pruning.txt",
+    "spark_filter_day": {
+      "runs_s": [
+        0.087,
+        0.042,
+        0.058
+      ],
+      "median_s": 0.058,
+      "min_s": 0.042,
+      "max_s": 0.087,
+      "warmup": true,
+      "stages": []
+    },
+    "duckdb_sql_file": "reports/explain/step6_duckdb.sql",
+    "duckdb_runs_s": [
+      0.518,
+      0.187,
+      0.208
+    ],
+    "duckdb_median_s": 0.208,
+    "duckdb_day_runs_s": [
+      0.124,
+      0.127,
+      0.097
+    ],
+    "duckdb_day_median_s": 0.124,
+    "duckdb_lake_day_runs_s": [
+      0.05,
+      0.047,
+      0.049
+    ],
+    "duckdb_lake_day_median_s": 0.049,
+    "duckdb_day_rows": 12,
+    "duckdb_lake_day_rows": 12,
+    "spark_broadcast_median_s": 0.981,
+    "duckdb_vs_spark_speedup": 4.72,
+    "duckdb_totals": {
+      "trips": 5069253,
+      "revenue": 32948153.34
+    },
+    "spark_totals": {
+      "trips": 5069253,
+      "revenue": 32948153.34
+    },
+    "duckdb_equals_spark": true
+  }
+}

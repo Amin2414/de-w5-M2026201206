@@ -1,0 +1,69 @@
+2026-12-22 10:33:54 INFO    w5         Spark session: app=w5_M2026201206 master=local[*] ui=http://192.168.30.216:4040 (qurulma 4.78s)
+2026-12-22 10:33:54 INFO    w5         === ADDIM 1: Hazırlıq ===
+2026-12-22 10:34:04 INFO    w5         rows=5079458 partitions=12 days=84 zones=126 schema=struct<trip_id:bigint,pickup_ts:timestamp_ntz,pickup_zone:bigint,distance_km:double,fare:double,payment:string>
+2026-12-22 10:34:04 INFO    w5         === ADDIM 2: Təmizləmə ===
+2026-12-22 10:34:13 INFO    w5         temiz rows=5069253 dropped=10205 payment_norm={'cash': 1266636, 'app': 1268132, 'card': 2534485}
+2026-12-22 10:34:13 INFO    w5         === ADDIM 3: Join və aqreqasiya ===
+2026-12-22 10:34:18 INFO    w5         TIME addım 3a — broadcast join (DataFrame)          run=1  1.298 s
+2026-12-22 10:34:19 INFO    w5         TIME addım 3a — broadcast join (DataFrame)          run=2  0.917 s
+2026-12-22 10:34:20 INFO    w5         TIME addım 3a — broadcast join (DataFrame)          run=3  0.981 s
+2026-12-22 10:34:23 INFO    w5         TIME addım 3b — Spark SQL (BROADCAST hint)          run=1  0.790 s
+2026-12-22 10:34:24 INFO    w5         TIME addım 3b — Spark SQL (BROADCAST hint)          run=2  0.802 s
+2026-12-22 10:34:24 INFO    w5         TIME addım 3b — Spark SQL (BROADCAST hint)          run=3  0.797 s
+2026-12-22 10:34:30 INFO    w5         TIME addım 3c — broadcast-sız join (SortMergeJoin)  run=1  2.170 s
+2026-12-22 10:34:33 INFO    w5         TIME addım 3c — broadcast-sız join (SortMergeJoin)  run=2  2.198 s
+2026-12-22 10:34:35 INFO    w5         TIME addım 3c — broadcast-sız join (SortMergeJoin)  run=3  2.118 s
+2026-12-22 10:34:35 INFO    w5         broadcast DF [1.298, 0.917, 0.981] | SQL [0.79, 0.802, 0.797] | SMJ [2.17, 2.198, 2.118] | beraber=True
+2026-12-22 10:34:35 INFO    w5         === ADDIM 4: Skew ===
+2026-12-22 10:34:37 INFO    w5         TIME addım 4a — zona üzrə groupBy (say, gəlir, orta məsafə) run=1  0.457 s
+2026-12-22 10:34:37 INFO    w5         TIME addım 4a — zona üzrə groupBy (say, gəlir, orta məsafə) run=2  0.381 s
+2026-12-22 10:34:38 INFO    w5         TIME addım 4a — zona üzrə groupBy (say, gəlir, orta məsafə) run=3  0.597 s
+2026-12-22 10:34:43 INFO    w5         TIME addım 4b — skew: repartition(zone)+groupBy, AQE off, 200 run=1  1.694 s
+2026-12-22 10:34:45 INFO    w5         TIME addım 4b — skew: repartition(zone)+groupBy, AQE off, 200 run=2  2.159 s
+2026-12-22 10:34:47 INFO    w5         TIME addım 4b — skew: repartition(zone)+groupBy, AQE off, 200 run=3  1.753 s
+2026-12-22 10:35:00 INFO    w5         TIME addım 4c — salting N=16, AQE off, 200          run=1  5.445 s
+2026-12-22 10:35:05 INFO    w5         TIME addım 4c — salting N=16, AQE off, 200          run=2  5.303 s
+2026-12-22 10:35:10 INFO    w5         TIME addım 4c — salting N=16, AQE off, 200          run=3  4.686 s
+2026-12-22 10:35:15 INFO    w5         TIME addım 4d — plain, AQE off, 16                  run=1  1.303 s
+2026-12-22 10:35:17 INFO    w5         TIME addım 4d — plain, AQE off, 16                  run=2  1.661 s
+2026-12-22 10:35:19 INFO    w5         TIME addım 4d — plain, AQE off, 16                  run=3  1.640 s
+2026-12-22 10:35:22 INFO    w5         TIME addım 4d — salted N=16, AQE off, 16            run=1  0.657 s
+2026-12-22 10:35:23 INFO    w5         TIME addım 4d — salted N=16, AQE off, 16            run=2  0.723 s
+2026-12-22 10:35:24 INFO    w5         TIME addım 4d — salted N=16, AQE off, 16            run=3  0.776 s
+2026-12-22 10:35:28 INFO    w5         TIME addım 4e — plain, AQE on, 200                  run=1  1.041 s
+2026-12-22 10:35:29 INFO    w5         TIME addım 4e — plain, AQE on, 200                  run=2  0.957 s
+2026-12-22 10:35:30 INFO    w5         TIME addım 4e — plain, AQE on, 200                  run=3  0.886 s
+2026-12-22 10:35:33 INFO    w5         TIME addım 4e — salted N=16, AQE on, 200            run=1  0.680 s
+2026-12-22 10:35:34 INFO    w5         TIME addım 4e — salted N=16, AQE on, 200            run=2  0.602 s
+2026-12-22 10:35:35 INFO    w5         TIME addım 4e — salted N=16, AQE on, 200            run=3  0.653 s
+2026-12-22 10:35:36 INFO    w5         === ADDIM 5: Performans parametrləri ===
+2026-12-22 10:35:39 INFO    w5         TIME addım 5a — shuffle.partitions=200 AQE=true     run=1  0.839 s
+2026-12-22 10:35:39 INFO    w5         TIME addım 5a — shuffle.partitions=200 AQE=true     run=2  0.814 s
+2026-12-22 10:35:41 INFO    w5         TIME addım 5a — shuffle.partitions=200 AQE=true     run=3  0.968 s
+2026-12-22 10:35:42 INFO    w5         TIME addım 5a — shuffle.partitions=8 AQE=true       run=1  0.494 s
+2026-12-22 10:35:43 INFO    w5         TIME addım 5a — shuffle.partitions=8 AQE=true       run=2  0.608 s
+2026-12-22 10:35:43 INFO    w5         TIME addım 5a — shuffle.partitions=8 AQE=true       run=3  0.411 s
+2026-12-22 10:35:46 INFO    w5         TIME addım 5a — shuffle.partitions=200 AQE=false    run=1  0.864 s
+2026-12-22 10:35:47 INFO    w5         TIME addım 5a — shuffle.partitions=200 AQE=false    run=2  0.946 s
+2026-12-22 10:35:48 INFO    w5         TIME addım 5a — shuffle.partitions=200 AQE=false    run=3  0.943 s
+2026-12-22 10:35:49 INFO    w5         TIME addım 5a — shuffle.partitions=8 AQE=false      run=1  0.312 s
+2026-12-22 10:35:50 INFO    w5         TIME addım 5a — shuffle.partitions=8 AQE=false      run=2  0.363 s
+2026-12-22 10:35:50 INFO    w5         TIME addım 5a — shuffle.partitions=8 AQE=false      run=3  0.362 s
+2026-12-22 10:35:55 INFO    w5         TIME step5b AQE=true no-cache run=1 agg1=0.716 agg2=0.880 total=1.596
+2026-12-22 10:35:56 INFO    w5         TIME step5b AQE=true no-cache run=2 agg1=0.610 agg2=0.633 total=1.243
+2026-12-22 10:35:58 INFO    w5         TIME step5b AQE=true no-cache run=3 agg1=0.570 agg2=0.632 total=1.202
+2026-12-22 10:36:08 INFO    w5         TIME step5b AQE=true cache run=1 agg1=0.478 agg2=1.135 total=1.613
+2026-12-22 10:36:09 INFO    w5         TIME step5b AQE=true cache run=2 agg1=0.547 agg2=0.602 total=1.149
+2026-12-22 10:36:10 INFO    w5         TIME step5b AQE=true cache run=3 agg1=0.455 agg2=0.686 total=1.141
+2026-12-22 10:36:17 INFO    w5         TIME step5b AQE=false no-cache run=1 agg1=1.629 agg2=1.729 total=3.358
+2026-12-22 10:36:20 INFO    w5         TIME step5b AQE=false no-cache run=2 agg1=1.475 agg2=1.489 total=2.964
+2026-12-22 10:36:23 INFO    w5         TIME step5b AQE=false no-cache run=3 agg1=1.153 agg2=1.414 total=2.567
+2026-12-22 10:36:36 INFO    w5         TIME step5b AQE=false cache run=1 agg1=0.610 agg2=0.854 total=1.465
+2026-12-22 10:36:38 INFO    w5         TIME step5b AQE=false cache run=2 agg1=0.679 agg2=1.064 total=1.743
+2026-12-22 10:36:40 INFO    w5         TIME step5b AQE=false cache run=3 agg1=0.822 agg2=0.983 total=1.806
+2026-12-22 10:36:40 INFO    w5         === ADDIM 6: Data lake ===
+2026-12-22 10:36:49 INFO    w5         TIME addım 6b — lake: bir gün filtri (pruning)      run=1  0.087 s
+2026-12-22 10:36:50 INFO    w5         TIME addım 6b — lake: bir gün filtri (pruning)      run=2  0.042 s
+2026-12-22 10:36:51 INFO    w5         TIME addım 6b — lake: bir gün filtri (pruning)      run=3  0.058 s
+2026-12-22 10:37:01 INFO    w5         lake: 84 qovluq, 84 parquet fayl, write=5.46s | pruning=True (parts 12 -> 1) | duckdb=0.21s spark=0.98s
+2026-12-22 10:37:01 INFO    w5         Hazır: C:\Users\Amin\Desktop\hefte5\de-w5-M2026201206\reports\measurements.json

@@ -1,0 +1,37 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) HashAggregate(keys=[district#30, trip_day#129], functions=[count(1), sum(fare#4), avg(distance_km#3)], output=[district#30, trip_day#129, trips#2387L, revenue#2388, avg_distance_km#2389])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 2
+         +- Exchange hashpartitioning(district#30, trip_day#129, 200), ENSURE_REQUIREMENTS, [plan_id=1671]
+            +- *(2) HashAggregate(keys=[district#30, trip_day#129], functions=[partial_count(1), partial_sum(fare#4), partial_avg(distance_km#3)], output=[district#30, trip_day#129, count#2507L, sum#2508, sum#2509, count#2510L])
+               +- *(2) Project [distance_km#3, fare#4, trip_day#129, district#30]
+                  +- *(2) BroadcastHashJoin [pickup_zone#2L], [cast(zone_id#29 as bigint)], Inner, BuildRight, false
+                     :- *(2) Filter isnotnull(pickup_zone#2L)
+                     :  +- TableCacheQueryStage 0
+                     :     +- InMemoryTableScan [pickup_zone#2L, distance_km#3, fare#4, trip_day#129], [isnotnull(pickup_zone#2L)]
+                     :           +- InMemoryRelation [trip_id#0L, pickup_ts#1, pickup_zone#2L, distance_km#3, fare#4, payment_norm#121, trip_day#129], StorageLevel(disk, memory, 1 replicas)
+                     :                 +- *(1) Project [trip_id#0L, pickup_ts#1, pickup_zone#2L, distance_km#3, fare#4, lower(trim(payment#5, None)) AS payment_norm#121, cast(pickup_ts#1 as date) AS trip_day#129]
+                     :                    +- *(1) Filter ((((((isnotnull(fare#4) AND isnotnull(distance_km#3)) AND (fare#4 > 0.0)) AND (distance_km#3 > 0.0)) AND isnotnull(pickup_ts#1)) AND isnotnull(pickup_zone#2L)) AND isnotnull(payment#5))
+                     :                       +- *(1) ColumnarToRow
+                     :                          +- FileScan parquet [trip_id#0L,pickup_ts#1,pickup_zone#2L,distance_km#3,fare#4,payment#5] Batched: true, DataFilters: [isnotnull(fare#4), isnotnull(distance_km#3), (fare#4 > 0.0), (distance_km#3 > 0.0), isnotnull(pi..., Format: Parquet, Location: InMemoryFileIndex(3 paths)[file:/C:/Users/Amin/Desktop/hefte5/de-w5-M2026201206/data/trips_202620..., PartitionFilters: [], PushedFilters: [IsNotNull(fare), IsNotNull(distance_km), GreaterThan(fare,0.0), GreaterThan(distance_km,0.0), Is..., ReadSchema: struct<trip_id:bigint,pickup_ts:timestamp_ntz,pickup_zone:bigint,distance_km:double,fare:double,p...
+                     +- BroadcastQueryStage 1
+                        +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=1610]
+                           +- *(1) Filter isnotnull(zone_id#29)
+                              +- FileScan csv [zone_id#29,district#30] Batched: false, DataFilters: [isnotnull(zone_id#29)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/Amin/Desktop/hefte5/de-w5-M2026201206/data/zones_202620..., PartitionFilters: [], PushedFilters: [IsNotNull(zone_id)], ReadSchema: struct<zone_id:int,district:string>
++- == Initial Plan ==
+   HashAggregate(keys=[district#30, trip_day#129], functions=[count(1), sum(fare#4), avg(distance_km#3)], output=[district#30, trip_day#129, trips#2387L, revenue#2388, avg_distance_km#2389])
+   +- Exchange hashpartitioning(district#30, trip_day#129, 200), ENSURE_REQUIREMENTS, [plan_id=1588]
+      +- HashAggregate(keys=[district#30, trip_day#129], functions=[partial_count(1), partial_sum(fare#4), partial_avg(distance_km#3)], output=[district#30, trip_day#129, count#2507L, sum#2508, sum#2509, count#2510L])
+         +- Project [distance_km#3, fare#4, trip_day#129, district#30]
+            +- BroadcastHashJoin [pickup_zone#2L], [cast(zone_id#29 as bigint)], Inner, BuildRight, false
+               :- Filter isnotnull(pickup_zone#2L)
+               :  +- InMemoryTableScan [pickup_zone#2L, distance_km#3, fare#4, trip_day#129], [isnotnull(pickup_zone#2L)]
+               :        +- InMemoryRelation [trip_id#0L, pickup_ts#1, pickup_zone#2L, distance_km#3, fare#4, payment_norm#121, trip_day#129], StorageLevel(disk, memory, 1 replicas)
+               :              +- *(1) Project [trip_id#0L, pickup_ts#1, pickup_zone#2L, distance_km#3, fare#4, lower(trim(payment#5, None)) AS payment_norm#121, cast(pickup_ts#1 as date) AS trip_day#129]
+               :                 +- *(1) Filter ((((((isnotnull(fare#4) AND isnotnull(distance_km#3)) AND (fare#4 > 0.0)) AND (distance_km#3 > 0.0)) AND isnotnull(pickup_ts#1)) AND isnotnull(pickup_zone#2L)) AND isnotnull(payment#5))
+               :                    +- *(1) ColumnarToRow
+               :                       +- FileScan parquet [trip_id#0L,pickup_ts#1,pickup_zone#2L,distance_km#3,fare#4,payment#5] Batched: true, DataFilters: [isnotnull(fare#4), isnotnull(distance_km#3), (fare#4 > 0.0), (distance_km#3 > 0.0), isnotnull(pi..., Format: Parquet, Location: InMemoryFileIndex(3 paths)[file:/C:/Users/Amin/Desktop/hefte5/de-w5-M2026201206/data/trips_202620..., PartitionFilters: [], PushedFilters: [IsNotNull(fare), IsNotNull(distance_km), GreaterThan(fare,0.0), GreaterThan(distance_km,0.0), Is..., ReadSchema: struct<trip_id:bigint,pickup_ts:timestamp_ntz,pickup_zone:bigint,distance_km:double,fare:double,p...
+               +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=1583]
+                  +- Filter isnotnull(zone_id#29)
+                     +- FileScan csv [zone_id#29,district#30] Batched: false, DataFilters: [isnotnull(zone_id#29)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/Amin/Desktop/hefte5/de-w5-M2026201206/data/zones_202620..., PartitionFilters: [], PushedFilters: [IsNotNull(zone_id)], ReadSchema: struct<zone_id:int,district:string>

@@ -1,0 +1,16 @@
+== Physical Plan ==
+* ColumnarToRow (2)
++- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [5]: [district#18719, trips#18720L, revenue#18721, avg_distance_km#18722, trip_day#18723]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Amin/Desktop/hefte5/de-w5-M2026201206/data/lake/district_day]
+PartitionFilters: [isnotnull(trip_day#18723), (trip_day#18723 = 2026-02-14)]
+ReadSchema: struct<district:string,trips:bigint,revenue:double,avg_distance_km:double>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [5]: [district#18719, trips#18720L, revenue#18721, avg_distance_km#18722, trip_day#18723]
+
+
