@@ -1,0 +1,22 @@
+# Dataset və lake (gen_w5.py ilə bərpa olunur)
+data/
+trips_*/
+zones_*.csv
+
+# Windows üçün Hadoop winutils (scripts/setup_windows.ps1)
+tools/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+.spark-staging*/
+
+# Ekran görüntüsü skriptinin müvəqqəti çıxışları
+reports/_shot_*
